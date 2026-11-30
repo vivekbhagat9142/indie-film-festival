@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indie Film Festival 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header>
+    <div class="logo">🎬 IndieFest 2026</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#qa">Q&amp;A</a>
+      <a href="#trailers">Trailers</a>
+      <a href="#passes">Passes</a>
+      <a href="#booking">Book Now</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <p class="small-title">December 5 - 7, 2026 | 3 Screening Rooms</p>
+      <h1>Indie Film Festival</h1>
+      <p class="tagline">Short films, documentaries and foreign features. No paper tickets, no confusion.</p>
+      <a href="#schedule" class="btn">See Schedule</a>
+      <a href="#booking" class="btn btn-outline">Reserve Cinema Pass</a>
+    </div>
+  </section>
+
+  <!-- ===== SCHEDULE SECTION ===== -->
+  <section id="schedule">
+    <h2>Screening Calendar</h2>
+    <p class="section-info">Pick a day, a film type, or show only films with a filmmaker Q&amp;A.</p>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="setDay('All', this)">All Days</button>
+      <button class="filter-btn" onclick="setDay('Day 1', this)">Day 1 - Sat</button>
+      <button class="filter-btn" onclick="setDay('Day 2', this)">Day 2 - Sun</button>
+      <button class="filter-btn" onclick="setDay('Day 3', this)">Day 3 - Mon</button>
+    </div>
+
+    <div class="filters">
+      <select id="type-filter" onchange="applyFilters()">
+        <option value="All">All Film Types</option>
+        <option value="Short Film">Short Films</option>
+        <option value="Documentary">Documentaries</option>
+        <option value="Foreign Feature">Foreign Features</option>
+      </select>
+
+      <select id="room-filter" onchange="applyFilters()">
+        <option value="All">All Screening Rooms</option>
+        <option value="Screen 1">Screen 1 - Main Hall</option>
+        <option value="Screen 2">Screen 2 - Studio</option>
+        <option value="Screen 3">Screen 3 - Garden</option>
+      </select>
+
+      <label class="check-label">
+        <input type="checkbox" id="qa-filter" onchange="applyFilters()"> Only films with Q&amp;A
+      </label>
+    </div>
+
+    <p id="film-count" class="section-info"></p>
+    <div id="film-list" class="film-grid"></div>
+  </section>
+
+  <!-- ===== Q&A SECTION ===== -->
+  <section id="qa" class="dark-section">
+    <h2>Filmmaker Q&amp;A Sessions</h2>
+    <p class="section-info">Meet the people behind the films. Sessions start right after the screening.</p>
+    <div id="qa-list" class="qa-list"></div>
+  </section>
+
+  <!-- ===== TRAILER KIOSK SECTION ===== -->
+  <section id="trailers">
+    <h2>Trailer Preview Kiosk</h2>
+    <p class="section-info">Choose a film on the left to preview it, just like the kiosk in the lobby.</p>
+
+    <div class="kiosk">
+      <div id="kiosk-menu" class="kiosk-menu"></div>
+
+      <div class="kiosk-screen">
+        <div id="kiosk-video" class="kiosk-video">
+          <p class="kiosk-placeholder">Select a film to start</p>
+        </div>
+        <div class="progress-bar"><div id="progress"></div></div>
+        <h3 id="kiosk-title"></h3>
+        <p id="kiosk-info"></p>
+        <button id="kiosk-play" class="btn" onclick="playTrailer()" style="display:none;">▶ Play Trailer</button>
+        <button class="btn btn-outline" onclick="addFromKiosk()" id="kiosk-add" style="display:none;">Reserve this film</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PASSES SECTION ===== -->
+  <section id="passes" class="dark-section">
+    <h2>Cinema Passes</h2>
+    <p class="section-info">Choose the pass that fits you.</p>
+
+    <div class="pass-grid">
+
+      <div class="pass-card">
+        <h3>Day Pass</h3>
+        <p class="price">₹499</p>
+        <ul>
+          <li>Entry for 1 day</li>
+          <li>Up to 4 films</li>
+          <li>Standard seating</li>
+        </ul>
+        <button class="btn" onclick="choosePass('Day Pass')">Choose</button>
+      </div>
+
+      <div class="pass-card popular">
+        <span class="badge">All-Access</span>
+        <h3>Festival Pass</h3>
+        <p class="price">₹1299</p>
+        <ul>
+          <li>All 3 days, all 3 rooms</li>
+          <li>Every film and Q&amp;A</li>
+          <li>Free festival poster</li>
+        </ul>
+        <button class="btn" onclick="choosePass('Festival Pass')">Choose</button>
+      </div>
+
+      <div class="pass-card">
+        <h3>VIP Pass</h3>
+        <p class="price">₹2499</p>
+        <ul>
+          <li>All-access + front row</li>
+          <li>Meet the directors</li>
+          <li>Priority Q&amp;A seating</li>
+        </ul>
+        <button class="btn" onclick="choosePass('VIP Pass')">Choose</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== BOOKING SECTION ===== -->
+  <section id="booking">
+    <h2>Reserve Your Pass</h2>
+    <p class="section-info">Reservations are saved on this device. Show your code at the entrance.</p>
+
+    <form id="booking-form" onsubmit="submitBooking(event)">
+
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+
+      <label for="email">Email</label>
+      <input type="text" id="email" placeholder="Enter your email">
+
+      <label for="pass-type">Pass Type</label>
+      <select id="pass-type" onchange="updateTotal()">
+        <option value="Day Pass">Day Pass - ₹499</option>
+        <option value="Festival Pass">Festival Pass - ₹1299</option>
+        <option value="VIP Pass">VIP Pass - ₹2499</option>
+      </select>
+
+      <label for="quantity">Number of Passes</label>
+      <input type="number" id="quantity" value="1" min="1" max="10" oninput="updateTotal()">
+
+      <label for="fav-film">Film you most want to see (optional)</label>
+      <select id="fav-film">
+        <option value="">-- none --</option>
+      </select>
+
+      <p class="total">Total: <span id="total">₹499</span></p>
+
+      <button type="submit" class="btn">Confirm Reservation</button>
+      <p id="message"></p>
+    </form>
+
+    <h3 class="sub-heading">My Reservations</h3>
+    <div id="my-reservations" class="reservations"></div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>© 2026 IndieFest | Made with HTML, CSS and JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
